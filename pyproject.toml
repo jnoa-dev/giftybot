@@ -1,0 +1,30 @@
+[project]
+name = "giftybot"
+version = "0.1.0"
+description = "Asesor conversacional de compras para Perú con precios reales de retailers locales y tiendas cercanas"
+readme = "README.md"
+authors = [
+    { name = "Jhoe Noa", email = "sebastiannoacjt@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.20.1",
+    "geoalchemy2>=0.21.0",
+    "psycopg[binary]>=3.3.10",
+    "pydantic-settings>=2.16.4",
+    "sqlalchemy>=2.1.10",
+]
+
+[project.scripts]
+giftybot = "giftybot:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.4.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
